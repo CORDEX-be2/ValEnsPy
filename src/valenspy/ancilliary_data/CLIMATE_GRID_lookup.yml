@@ -64,12 +64,19 @@ sfcWindmax:
   raw_long_name: maximum gusts speed from the closest station
   raw_units: m/s
 
-ps:
+# Pressure: CLIMATE_GRID provides two distinct pressure variables - do not mix them up!
+# - PRESSURE         = mean sea level pressure (reduced to sea level) -> CORDEX psl
+# - SURFACE_PRESSURE = pressure at the pixel altitude (station level)  -> CORDEX ps
+#   SURFACE_PRESSURE is derived from PRESSURE, TEMP_AVG and pixel ALTITUDE:
+#   SURFACE_PRESSURE = PRESSURE / 10**(ALTITUDE / (67.445 * TEMP_AVG[K]))
+psl:
   raw_name: PRESSURE
-  raw_long_name: surface air pressure
+  raw_standard_name: air_pressure_at_mean_sea_level
+  raw_long_name: sea level pressure
   raw_units: hPa
 
-# psl:
-#   raw_name: PRESSURE
-#   raw_long_name: sea level pressure
-#   raw_units: hPa
+ps:
+  raw_name: SURFACE_PRESSURE
+  raw_standard_name: surface_air_pressure
+  raw_long_name: surface pressure
+  raw_units: hPa
