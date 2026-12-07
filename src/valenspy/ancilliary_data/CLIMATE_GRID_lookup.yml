@@ -46,11 +46,14 @@ rsds:
   raw_long_name: average daily global solar radiation
   raw_units: kWh/m2/day
 
+# PRECIP_1H_MAX is the amount (mm) fallen in the wettest hour of the day. It is declared as an hourly
+# rate (mm h-1), because the files are daily: declared as an amount (mm), xclim would divide by the
+# daily time step (86400 s) instead of one hour (3600 s), making prhmax 24x too low.
 prhmax:
   raw_name: PRECIP_1H_MAX
-  raw_standard_name: lwe_thickness_of_precipitation_amount
+  raw_standard_name: lwe_precipitation_rate
   raw_long_name: maximum precipitation quantity in one hour
-  raw_units: mm
+  raw_units: mm h-1
 
 # TODO: check if lwe_thickness_of_precipitation_amount can be used here
 # evspsblpot:
